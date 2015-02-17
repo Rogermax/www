@@ -19,23 +19,50 @@ header('Content-Type: text/html; charset=UTF-8');
 <link rel="stylesheet" media="screen and (min-width: 1600px)" href="css/styleGranPC.css?v=1.0">
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
 <script>
+	var body;
 	function calculateCV() {
 		if (window.innerWidth >= 600) {
+			document.body = body;
+			document.getElementById("port-nav").innerHTML = '<span lang="cat">Portafoli</span><span lang="es">Portafolio</span><span lang="en">Portfolio</span>';
+			document.getElementById("sobremi-nav").innerHTML = '<span lang="cat">Sobre mi</span><span lang="es">Sobre mi</span><span lang="en">About</span>';
 			document.getElementById("cv-nav").innerHTML = '<span lang="cat">Curriculum Vitae</span><span lang="es">Curriculum Vitae</span><span lang="en">Curriculum Vitae</span>';
 			document.getElementById("contacto-nav").innerHTML = '<a href="index.php" title=""><span lang="cat">Contacte</span><span lang="es">Contacto</span><span lang="en">Contact</span></a>';
+			body = document.body;
 		}
-		else if(window.innerWidth >= 480) {
+		else if(window.innerWidth > 480) {
+			document.body = body;
+			document.getElementById("port-nav").innerHTML = '<span lang="cat">Portafoli</span><span lang="es">Portafolio</span><span lang="en">Portfolio</span>';
+			document.getElementById("sobremi-nav").innerHTML = '<span lang="cat">Sobre mi</span><span lang="es">Sobre mi</span><span lang="en">About</span>';
 			document.getElementById("cv-nav").innerHTML = '<span lang="cat">CV</span><span lang="es">CV</span><span lang="en">CV</span>';
 			document.getElementById("contacto-nav").innerHTML = '<a href="index.php" title=""><span lang="cat">Contacte</span><span lang="es">Contacto</span><span lang="en">Contact</span></a>';
+			body = document.body;
+		}
+		else if(window.innerWidth > 360) {
+			document.body = body;
+			document.getElementById("port-nav").innerHTML = '<img id="portafolio" src="img/home.png"/>';
+			document.getElementById("sobremi-nav").innerHTML = '<span lang="cat">Sobre mi</span><span lang="es">Sobre mi</span><span lang="en">About</span>';
+			document.getElementById("cv-nav").innerHTML = '<span lang="cat">CV</span><span lang="es">CV</span><span lang="en">CV</span>';
+			document.getElementById("contacto-nav").innerHTML = '<a style="padding:0; margin-right:0" href="index.php" title=""><img id="contacto" src="img/contacto.png"/></a>';
+			body = document.body;
+		}
+		else if(window.innerWidth > 270) {
+			document.body = body;
+			document.getElementById("port-nav").innerHTML = '<img id="portafolio" src="img/home.png"/>';
+			document.getElementById("sobremi-nav").innerHTML = '<span lang="cat">Sobre mi</span><span lang="es">Sobre mi</span><span lang="en">About</span>';
+			document.getElementById("cv-nav").innerHTML = '<span lang="cat">CV</span><span lang="es">CV</span><span lang="en">CV</span>';
+			document.getElementById("contacto-nav").innerHTML = '<a style="padding:0; margin-right:0" href="index.php" title=""><img id="contacto" src="img/contacto.png"/></a>';
+			body = document.body;
 		}
 		else {
-			document.getElementById("cv-nav").innerHTML = '<span lang="cat">CV</span><span lang="es">CV</span><span lang="en">CV</span>';
-			document.getElementById("contacto-nav").innerHTML = '<a style="padding:0; margin-right:0" href="index.php" title=""><img src="img/contacto.png"/></a>';
+			document.body = document.createElement("body");
+			document.body.innerHTML = '<img style="width: '+(300*(270-window.innerWidth)/(10*270)+20)+'%" src="img/minion.png"/><img style="float: right; width: '+(300*(270-window.innerWidth)/(10*270)+20)+'%" src="img/minion2.png"/>';
+			//console.log(""+window.innerWidth);
 		}
 	}
 	$(document).ready(function() {
-					calculateCV();
-					window.onresize = calculateCV;
+		body = document.body;
+		calculateCV();
+		window.onresize = calculateCV;
 	});
 </script>
 <style>
@@ -68,15 +95,21 @@ header('Content-Type: text/html; charset=UTF-8');
    		overflow: hidden
 	}
 
-	#titulo ul li#ttitulo{
+	#titulo ul li#ttitulo-cat{
 		margin-left: 10px;
 		margin-top: 4px;
     	float: left
 	}
 
-	#titulo ul li#img-roger img{
+	#titulo ul li#ttitulo-es{
+		margin-left: 10px;
 		margin-top: 4px;
-		width: 80px;
+    	float: left
+	}
+
+	#titulo ul li#ttitulo-en{
+		margin-left: 10px;
+		margin-top: 4px;
     	float: left
 	}
 
@@ -122,7 +155,6 @@ header('Content-Type: text/html; charset=UTF-8');
     	float: left
 	}
 	nav ul li#contacto-nav {
-		margin-right: 0px;
 		position:relative;
     	float: right
 	}
@@ -147,6 +179,15 @@ header('Content-Type: text/html; charset=UTF-8');
 		z-index: 2
 	}
 
+	#contacto {
+		width: 32px
+	}
+
+	#portafolio {
+		width: 32px;
+		margin-top: -7px
+	}
+
 </style>
 <title>Roger De Moreta | Mathematician and Computer Engineer</title>
 </head>
@@ -157,6 +198,8 @@ header('Content-Type: text/html; charset=UTF-8');
 	    $u_agent = $_SERVER['HTTP_USER_AGENT']; 
 	    $bname = 'Unknown';
 	    $platform = 'Unknown';
+	    $ub = 'Unknown';
+	    $bname = 'Unknown'; 
 	    $version= "";
 
 	    //First get the platform?
@@ -211,20 +254,23 @@ header('Content-Type: text/html; charset=UTF-8');
 	    }
 	    
 	    // see how many we have
-	    $i = count($matches['browser']);
-	    if ($i != 1) {
-	        //we will have two since we are not using 'other' argument yet
-	        //see if version is before or after the name
-	        if (strripos($u_agent,"Version") < strripos($u_agent,$ub)){
-	            $version= $matches['version'][0];
-	        }
-	        else {
-	            $version= $matches['version'][1];
-	        }
-	    }
-	    else {
-	        $version= $matches['version'][0];
-	    }
+
+	    if ($matches['version']) {
+		    $i = count($matches['browser']);
+		    if ($i != 1) {
+		        //we will have two since we are not using 'other' argument yet
+		        //see if version is before or after the name
+		        if (strripos($u_agent,"Version") < strripos($u_agent,$ub)){
+		            $version= $matches['version'][0];
+		        }
+		        else {
+		            $version= $matches['version'][1];
+		        }
+		    }
+		    else {
+		    		$version= $matches['version'][0];
+		    }
+		}
 	    
 	    // check if we have a number
 	    if ($version==null || $version=="") {$version="?";}
@@ -251,7 +297,7 @@ header('Content-Type: text/html; charset=UTF-8');
 	    		<li id="img-roger">
 			    	<img src="img/roger.png"/>
 	    		</li>
-			    <li id="ttitulo">
+			    <li id="ttitulo-cat">
 			    	<h1>Portafoli</h1>
 	    		</li>
 			    <li id="idiomas">
@@ -268,7 +314,7 @@ header('Content-Type: text/html; charset=UTF-8');
 	    		<li id="img-roger">
 			    	<img src="img/roger.png"/>
 	    		</li>
-			    <li id="ttitulo">
+			    <li id="ttitulo-es">
 			    	<h1>Portafolio</h1>
 	    		</li>
 			    <li id="idiomas">
@@ -285,7 +331,7 @@ header('Content-Type: text/html; charset=UTF-8');
 	    		<li id="img-roger">
 			    	<img src="img/roger.png"/>
 	    		</li>
-			    <li id="ttitulo">
+			    <li id="ttitulo-en">
 			    	<h1>Portfolio</h1>
 	    		</li>
 			    <li id="idiomas">
@@ -299,9 +345,9 @@ header('Content-Type: text/html; charset=UTF-8');
 	    </div>
 	    <nav>
 	    	<ul>
-			    <li><a href="index.php" title=""><span lang="cat">Portafoli</span><span lang="es">Portafolio</span><span lang="en">Portfolio</span></a></li>
-			    <li><a href="index.php" title=""><span lang="cat">Sobre mi</span><span lang="es">Sobre mi</span><span lang="en">About</span></a></li>
-			    <li><a id="cv-nav" href="index.php" title=""></a></li>
+			    <li><a id="port-nav" href="index.php" title=""></a></li>
+			    <li><a id="sobremi-nav" href="index.php" title=""></a></li>
+			    <li><a id="cv-nav" href="cv.php" title=""></a></li>
 			    <li id="contacto-nav"></li>
 			</ul>
 	    </nav>
