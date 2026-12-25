@@ -1,4 +1,5 @@
 <?php
+require_once(__DIR__ . '/conexion.php');
 	header ('Content-type: text/html; charset=utf-8');
 	function comprueba_si_existe_ya_el_nombre($con,$username) {
 		$sql = "SELECT id,username FROM users where username='$username'";
@@ -106,7 +107,7 @@
 
 
 	if ($nameErr == "" and $passwordErr == "" and $emailErr == "" and $_SERVER["REQUEST_METHOD"] == "POST") {
-		$con = mysqli_connect('localhost','user_burbujita','CONTRASENA_RETIRADA','burbujita');
+		$con = conecta_db();
 
 		/* check connection */
 		if (mysqli_connect_errno()) {

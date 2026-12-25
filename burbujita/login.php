@@ -1,4 +1,5 @@
 <?php
+require_once(__DIR__ . '/conexion.php');
 	header ('Content-type: text/html; charset=utf-8');
 
 	// define variables and set to empty values
@@ -31,7 +32,7 @@
 
 
 	if ($nameErr == "" and $passwordErr == "" and $_SERVER["REQUEST_METHOD"] == "POST") {
-		$con = mysqli_connect('localhost','user_burbujita','CONTRASENA_RETIRADA','burbujita');
+		$con = conecta_db();
 
 		/* check connection */
 		if (mysqli_connect_errno()) {

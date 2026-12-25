@@ -1,4 +1,5 @@
-<?php 
+<?php
+require_once(__DIR__ . '/conexion.php');
 header ('Content-type: text/html; charset=utf-8');
 class DBManager {
 	private $connection;
@@ -24,7 +25,7 @@ class DBManager {
 
 	function __construct($id)
 	{
-		$this->connection = mysqli_connect('localhost','user_burbujita','CONTRASENA_RETIRADA','burbujita');
+		$this->connection = conecta_db();
        	if($id) {
        		$this->llena_id($id);
 		}
@@ -196,7 +197,7 @@ class DBManager {
     */
 
 	public function change_values($nombre, $c_c, $c_e, $c_m) {
-		$this->connection = mysqli_connect('localhost','user_burbujita','CONTRASENA_RETIRADA','burbujita');
+		$this->connection = conecta_db();
 		if (array_key_exists('ip',$_SESSION) && !empty($_SESSION['ip']) && 
 			array_key_exists('id',$_SESSION) && !empty($_SESSION['id']) &&
 			$_SESSION['ip'] == getenv ( "REMOTE_ADDR" )) {
@@ -219,7 +220,7 @@ class DBManager {
 	}
 
 	public function inc_exp() {
-		$this->connection = mysqli_connect('localhost','user_burbujita','CONTRASENA_RETIRADA','burbujita');
+		$this->connection = conecta_db();
 		if (array_key_exists('ip',$_SESSION) && !empty($_SESSION['ip']) && 
 			array_key_exists('id',$_SESSION) && !empty($_SESSION['id']) &&
 			array_key_exists('exp',$_SESSION) && !empty($_SESSION['exp']) &&
